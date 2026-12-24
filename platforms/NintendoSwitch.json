@@ -1,6 +1,6 @@
 {
   "databaseVersion": 14,
-  "revisionNumber": 29,
+  "revisionNumber": 31,
   "platform": {
     "name": "Nintendo Switch",
     "uniqueId": "switch",
@@ -21,6 +21,56 @@
     "retroAchievementsAlias": null
   },
   "playerList": [
+    {
+      "name": "switch - Peanuts Native (folders)",
+      "uniqueId": "switch.dev.nxnative.android.peanuts.folders",
+      "description": "Game folders (no extension).",
+      "acceptedFilenameRegex": "^(?!.*\\.[A-Za-z0-9]{2,4}$).+$",
+      "amStartArguments": "-n dev.nxnative.android.peanuts/dev.nxnative.android.peanuts.Launch\n -e game {file.path}",
+      "killPackageProcesses": false,
+      "killPackageProcessesWarning": false,
+      "extra": ""
+    },
+    {
+      "name": "switch - Banana Native",
+      "uniqueId": "switch.dev.bananative.android",
+      "description": "Supported extensions: nup.",
+      "acceptedFilenameRegex": "^(.*)\\.(?:nup)$",
+      "amStartArguments": "-n dev.bananative.android/dev.bananative.android.Launch\n -e game {file.path}",
+      "killPackageProcesses": false,
+      "killPackageProcessesWarning": false,
+      "extra": ""
+    },
+    {
+      "name": "switch - Banana Native (URI)",
+      "uniqueId": "switch.dev.bananative.android.uri",
+      "description": "Supported extensions: nup.",
+      "acceptedFilenameRegex": "^(.*)\\.(?:nup)$",
+      "amStartArguments": "-n dev.bananative.android/dev.bananative.android.Launch\n -a android.intent.action.VIEW\n -d {file.uri}",
+      "killPackageProcesses": false,
+      "killPackageProcessesWarning": false,
+      "extra": ""
+    },
+    {
+      "name": "switch - Peanuts Native",
+      "uniqueId": "switch.dev.nxnative.android.peanuts",
+      "description": "Supported extensions: nup.",
+      "acceptedFilenameRegex": "^(.*)\\.(?:nup)$",
+      "amStartArguments": "-n dev.nxnative.android.peanuts/dev.nxnative.android.peanuts.Launch\n -e game {file.path}",
+      "killPackageProcesses": false,
+      "killPackageProcessesWarning": false,
+      "extra": ""
+    },
+    {
+      "name": "switch - Peanuts Native (URI)",
+      "uniqueId": "switch.dev.nxnative.android.peanuts.uri",
+      "description": "Supported extensions: nup.",
+      "acceptedFilenameRegex": "^(.*)\\.(?:nup)$",
+      "amStartArguments": "-n dev.nxnative.android.peanuts/dev.nxnative.android.peanuts.Launch\n -a android.intent.action.VIEW\n -d {file.uri}",
+      "killPackageProcesses": false,
+      "killPackageProcessesWarning": false,
+      "extra": ""
+    },
     {
       "name": "switch - Skyline",
       "uniqueId": "switch.skyline.emu",
