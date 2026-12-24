@@ -1,10 +1,10 @@
-# Test build of this branch only: the "Machlator LD" APK, which installs beside the normal app. Not for merging.
+# Test build of this branch only: the "Machlator PG" APK, which installs beside the normal app. Not for merging.
 name: Test APK
 
 on:
   push:
     branches: [test-launch-from-frontends]
-    paths: ['android-app/**', 'runtime/**', 'tools/**']
+    paths: ['android-app/**', 'runtime/**', 'tools/**', '.github/workflows/test-apk.yml']
 
 permissions:
   contents: read
@@ -23,9 +23,15 @@ jobs:
         env:
           MACHLATOR_FULL_SPEED: "1"
           MACHLATOR_PINNED_KOTLIN: "1"
-        run: python3 tools/build_apk.py --keep-version --ludashi --accept-licenses
+        run: python3 tools/build_apk.py --keep-version --pubg --accept-licenses
       - uses: actions/upload-artifact@v4
         with:
-          name: machlator-ld-test
-          path: work/Machlator-ludashi.apk
+          name: machlator-pg-test
+          path: work/Machlator-pubg.apk
           if-no-files-found: error
+      - name: Check
+        run: |
+          bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); a=work/Machlator-pubg.apk
+          echo "::notice title=pkg::$($bt/aapt2 dump badging $a | head -1) $(stat -c %s $a) bytes"
+          echo "::notice title=launch::$($bt/aapt2 dump xmltree --file AndroidManifest.xml $a | grep -c LaunchGameActivity)"
+          $bt/apksigner verify $a && echo "::notice title=signed::yes"
