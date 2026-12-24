@@ -1,0 +1,30 @@
+# Test build of this branch only: the "Machlator LD" APK, which installs beside the normal app. Not for merging.
+name: Test APK
+
+on:
+  push:
+    branches: [test-launch-from-frontends]
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: .deps
+          key: apk-toolchain-${{ hashFiles('tools/toolchain.py') }}
+      - name: Build
+        env:
+          MACHLATOR_FULL_SPEED: "1"
+          MACHLATOR_PINNED_KOTLIN: "1"
+        run: python3 tools/build_apk.py --keep-version --ludashi --accept-licenses
+      - uses: actions/upload-artifact@v4
+        with:
+          name: machlator-ld-test
+          path: work/Machlator-ludashi.apk
+          if-no-files-found: error
