@@ -1,0 +1,45 @@
+{
+  "databaseVersion": 14,
+  "revisionNumber": 1,
+  "platform": {
+    "name": "macOS",
+    "uniqueId": "macos",
+    "shortname": "macos",
+    "description": null,
+    "acceptedFilenameRegex": "^(?!(?:\\._|\\.).*).*$",
+    "scraperSourceList": [
+      "DSESS:BOX_ART:TAGS(scraperKeyword):https://thegamesdb.net/search.php?name=%7BscraperKeyword%7D&platform_id%5B%5D=1&dsess_selector=img.card-img-top&dsess_attribute=src&dsess_replacer=images%5C%2F.%2A%5C%2Fboxart&dsess_replacer_value=images%2Foriginal%2Fboxart",
+      "DSESS:GENRES:TAGS(scraperKeyword):https://thegamesdb.net/search.php?name=%7BscraperKeyword%7D&platform_id%5B%5D=1&dsess_target_site_selector=div.col-6+a&dsess_target_site=.%2A%5C%2Fgame.%2A&dsess_selector=div.col-lg-8+div.card-body&dsess_extractor=.%2A%3Cp%3EGenre%5C%28s%5C%29%3A%28.%2A%29%3C%5C%2Fp%3E"
+    ],
+    "boxArtAspectRatioId": 2,
+    "useCustomBoxArtAspectRatio": false,
+    "customBoxArtAspectRatio": null,
+    "screenAspectRatioId": 0,
+    "useCustomScreenAspectRatio": false,
+    "customScreenAspectRatio": null,
+    "retroAchievementsAlias": null,
+    "extra": ""
+  },
+  "playerList": [
+    {
+      "name": "macos - Machlator LD (test build)",
+      "uniqueId": "macos.machlator.ld",
+      "description": "Supported extensions: machlator",
+      "acceptedFilenameRegex": "^(.*)\\.(?:machlator)$",
+      "amStartArguments": "-n com.ludashi.benchmark/com.K1rAQu.Machlator.LaunchGameActivity\n --es game_id {tags.machlator}",
+      "killPackageProcesses": false,
+      "killPackageProcessesWarning": false,
+      "extra": ""
+    },
+    {
+      "name": "macos - Machlator",
+      "uniqueId": "macos.machlator",
+      "description": "Supported extensions: machlator. Needs a Machlator version with LaunchGameActivity.",
+      "acceptedFilenameRegex": "^(.*)\\.(?:machlator)$",
+      "amStartArguments": "-n com.K1rAQu.Machlator/com.K1rAQu.Machlator.LaunchGameActivity\n --es game_id {tags.machlator}",
+      "killPackageProcesses": false,
+      "killPackageProcessesWarning": false,
+      "extra": ""
+    }
+  ]
+}
