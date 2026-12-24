@@ -1,0 +1,29 @@
+# Looks inside the test APK. Not for merging.
+name: Inspect test APK
+on:
+  push:
+    branches: [test-launch-from-frontends]
+    paths: ['.github/workflows/inspect-apk.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: machlator-ld-test
+          run-id: 51468950295
+          github-token: ${{ github.token }}
+      - run: |
+          bt=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          a=Machlator-ludashi.apk
+          echo "::notice title=pkg::$($bt/aapt2 dump badging $a | head -1)"
+          $bt/aapt2 dump xmltree --file AndroidManifest.xml $a > m.txt
+          echo "::notice title=act::$(grep -A8 'E: activity' m.txt | grep -A6 LaunchGame | tr -s ' ' | tr '\n' '|')"
+          echo "::notice title=names::$(grep -A8 'E: activity' m.txt | grep ':name' | tr -s ' ' | tr '\n' '|')"
+          mkdir d; unzip -q $a '*.dex' -d d
+          for f in d/*.dex; do $bt/dexdump $f | grep "Class descriptor.*LaunchGameActivity;" || true; done > c.txt
+          echo "::notice title=dex::$(cat c.txt)"
+          echo "::notice title=cert::$($bt/apksigner verify --print-certs $a | grep SHA-256 | head -1)"

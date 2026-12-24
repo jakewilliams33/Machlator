@@ -4,6 +4,7 @@ name: Test APK
 on:
   push:
     branches: [test-launch-from-frontends]
+    paths: ['android-app/**', 'runtime/**', 'tools/**']
 
 permissions:
   contents: read
